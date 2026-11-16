@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone | Tienda Gamer</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script src="java.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>🎮 GameZone</h1>
+    <p>Todo para tu setup gamer</p>
+</header>
+
+<nav>
+    <a href="#productos">Productos</a>
+    <a href="#teclados">Teclados</a>
+    <a href="#mouse">Mouse</a>
+    <a href="#auriculares">Auriculares</a>
+    <a href="#monitores">Monitores</a>
+    <a href="#carrito">🛒 Carrito (<span id="contador">0</span>)</a>
+</nav>
+
+<section class="hero">
+    <h2>Mejorá tu <span>setup gamer</span></h2>
+    <p>Encontrá los accesorios que necesitás para jugar, competir y disfrutar al máximo.</p>
+    <a href="#productos" class="boton-principal">Ver productos</a>
+</section>
+
+<main>
+    <h2 class="titulo-seccion" id="productos">Nuestros productos</h2>
+    <p class="subtitulo">Elegí tus favoritos y armá tu setup ideal.</p>
+
+    <div class="productos">
+
+        <article class="producto" id="teclados">
+            <img src="img/000000000001885487699imagen1_800x800.jpg" alt="Teclado gamer">
+            <h3>⌨️ Teclado Mecánico RGB</h3>
+            <p>Teclado mecánico con iluminación RGB.</p>
+            <strong class="precio">$85.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('teclado',-1)">−</button>
+                <span id="cantidad-teclado">1</span>
+                <button onclick="cambiarCantidad('teclado',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('teclado')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto" id="mouse">
+            <img src="img/D_NQ_NP_972883-MLA100033997631_122025-O.webp" alt="Mouse gamer">
+            <h3>🖱️ Mouse Gamer RGB</h3>
+            <p>Mouse de alta precisión con RGB.</p>
+            <strong class="precio">$45.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('mouse',-1)">−</button>
+                <span id="cantidad-mouse">1</span>
+                <button onclick="cambiarCantidad('mouse',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('mouse')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto" id="auriculares">
+            <img src="img/images (1).jpg" alt="Auriculares gamer">
+            <h3>🎧 Auriculares Gamer</h3>
+            <p>Sonido envolvente y micrófono incorporado.</p>
+            <strong class="precio">$70.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('auriculares',-1)">−</button>
+                <span id="cantidad-auriculares">1</span>
+                <button onclick="cambiarCantidad('auriculares',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('auriculares')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto" id="monitores">
+            <img src="img/images (2).jpg" alt="Monitor gamer">
+            <h3>🖥️ Monitor Gamer 144Hz</h3>
+            <p>Monitor Full HD ideal para gaming.</p>
+            <strong class="precio">$250.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('monitor',-1)">−</button>
+                <span id="cantidad-monitor">1</span>
+                <button onclick="cambiarCantidad('monitor',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('monitor')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="img/123.webp" alt="Joystick gamer">
+            <h3>🎮 Joystick Inalámbrico</h3>
+            <p>Compatible con PC y consolas.</p>
+            <strong class="precio">$65.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('joystick',-1)">−</button>
+                <span id="cantidad-joystick">1</span>
+                <button onclick="cambiarCantidad('joystick',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('joystick')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="img/images (3).jpg" alt="Gabinete gamer">
+            <h3>🖥️ Gabinete Gamer RGB</h3>
+            <p>Gabinete con panel lateral y RGB.</p>
+            <strong class="precio">$180.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('gabinete',-1)">−</button>
+                <span id="cantidad-gabinete">1</span>
+                <button onclick="cambiarCantidad('gabinete',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('gabinete')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="img/images (4).jpg" alt="Mousepad gamer">
+            <h3>🟪 Mousepad XXL RGB</h3>
+            <p>Mousepad grande con iluminación RGB.</p>
+            <strong class="precio">$35.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('mousepad',-1)">−</button>
+                <span id="cantidad-mousepad">1</span>
+                <button onclick="cambiarCantidad('mousepad',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('mousepad')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="img/images (5).jpg" alt="Micrófono gamer">
+            <h3>🎙️ Micrófono Gamer</h3>
+            <p>Micrófono USB para streaming y gaming.</p>
+            <strong class="precio">$90.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('microfono',-1)">−</button>
+                <span id="cantidad-microfono">1</span>
+                <button onclick="cambiarCantidad('microfono',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('microfono')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="img/images (6).jpg" alt="Webcam gamer">
+            <h3>📷 Webcam Full HD</h3>
+            <p>Webcam para streaming y videollamadas.</p>
+            <strong class="precio">$55.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('webcam',-1)">−</button>
+                <span id="cantidad-webcam">1</span>
+                <button onclick="cambiarCantidad('webcam',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('webcam')">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="img/img12.webp" alt="Silla gamer">
+            <h3>🪑 Silla Gamer</h3>
+            <p>Silla cómoda para largas sesiones.</p>
+            <strong class="precio">$220.000</strong>
+            <div class="cantidad">
+                <button onclick="cambiarCantidad('silla',-1)">−</button>
+                <span id="cantidad-silla">1</span>
+                <button onclick="cambiarCantidad('silla',1)">+</button>
+            </div>
+            <button class="agregar" onclick="agregar('silla')">Agregar al carrito</button>
+        </article>
+
+    </div>
+
+    <section class="seccion-carrito" id="carrito">
+        <h2>🛒 Tu carrito</h2>
+        <div id="lista-carrito">
+            <p class="subtitulo">Todavía no agregaste productos.</p>
+        </div>
+        <h3 class="total">Total: <span id="total">$0</span></h3>
+        <button class="vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
+    </section>
+</main>
+
+<footer>
+    <h3>🎮 GameZone</h3>
+    <p>Todo para tu setup gamer.</p>
+    <p>© Fabrizio Camarena y Thiago Rojas</p>
+</footer>
+
+</body>
+</html>
