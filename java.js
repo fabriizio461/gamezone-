@@ -1,21 +1,134 @@
 
-const productos = {
-    teclado: { nombre: "Teclado Mecánico RGB", precio: 85000 },
-    mouse: { nombre: "Mouse Gamer RGB", precio: 45000 },
-    auriculares: { nombre: "Auriculares Gamer", precio: 70000 },
-    monitor: { nombre: "Monitor Gamer 144Hz", precio: 250000 },
-    joystick: { nombre: "Joystick Inalámbrico", precio: 65000 },
-    gabinete: { nombre: "Gabinete Gamer RGB", precio: 180000 },
-    mousepad: { nombre: "Mousepad XXL RGB", precio: 35000 },
-    microfono: { nombre: "Micrófono Gamer", precio: 90000 },
-    webcam: { nombre: "Webcam Full HD", precio: 55000 },
-    silla: { nombre: "Silla Gamer", precio: 220000 }
+const URL_PRODUCTOS =
+    "https://game-store-84064-default-rtdb.firebaseio.com/productos.json";
+const productos = {};
+const anclasProductos = {
+    teclado: "teclados",
+    mouse: "mouse",
+    auriculares: "auriculares",
+    monitor: "monitores"
 };
 
 let carrito = {};
 
 function formatoPrecio(numero) {
     return "$" + numero.toLocaleString("es-AR");
+}
+
+async function cargarProductos() {
+    const respuesta = await fetch(URL_PRODUCTOS);
+
+    if (!respuesta.ok) {
+        throw new Error("Firebase respondió con HTTP " + respuesta.status + ".");
+    }
+
+    const datos = await respuesta.json();
+
+    if (datos === null) {
+        renderizarProductos();
+        return;
+    }
+
+    if (typeof datos !== "object" || Array.isArray(datos)) {
+        throw new Error("La ruta /productos debe contener productos organizados por ID.");
+    }
+
+    for (const [id, producto] of Object.entries(datos)) {
+        if (
+            !producto ||
+            typeof producto.nombre !== "string" ||
+            !producto.nombre.trim() ||
+            typeof producto.precio !== "number" ||
+            !Number.isFinite(producto.precio) ||
+            producto.precio < 0
+        ) {
+            throw new Error("El producto '" + id + "' necesita nombre y precio numérico.");
+        }
+
+        productos[id] = {
+            nombre: producto.nombre,
+            precio: producto.precio,
+            descripcion:
+                typeof producto.descripcion === "string"
+                    ? producto.descripcion
+                    : "",
+            imagen:
+                typeof producto.imagen === "string"
+                    ? producto.imagen
+                    : "",
+            icono: typeof producto.icono === "string" ? producto.icono : ""
+        };
+    }
+
+    renderizarProductos();
+}
+
+function renderizarProductos() {
+    const lista = document.getElementById("lista-productos");
+    const estado = document.getElementById("estado-productos");
+
+    lista.replaceChildren();
+
+    for (const [id, producto] of Object.entries(productos)) {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "producto";
+
+        if (anclasProductos[id]) {
+            tarjeta.id = anclasProductos[id];
+        }
+
+        if (producto.imagen) {
+            const imagen = document.createElement("img");
+            imagen.src = producto.imagen;
+            imagen.alt = producto.nombre;
+            tarjeta.appendChild(imagen);
+        }
+
+        const nombre = document.createElement("h3");
+        nombre.textContent = [producto.icono, producto.nombre]
+            .filter(Boolean)
+            .join(" ");
+
+        const descripcion = document.createElement("p");
+        descripcion.textContent = producto.descripcion;
+
+        const precio = document.createElement("strong");
+        precio.className = "precio";
+        precio.textContent = formatoPrecio(producto.precio);
+
+        const cantidad = document.createElement("div");
+        cantidad.className = "cantidad";
+
+        const restar = document.createElement("button");
+        restar.type = "button";
+        restar.textContent = "−";
+        restar.addEventListener("click", () => cambiarCantidad(id, -1));
+
+        const contador = document.createElement("span");
+        contador.id = "cantidad-" + id;
+        contador.textContent = "1";
+
+        const sumar = document.createElement("button");
+        sumar.type = "button";
+        sumar.textContent = "+";
+        sumar.addEventListener("click", () => cambiarCantidad(id, 1));
+
+        cantidad.append(restar, contador, sumar);
+
+        const botonAgregar = document.createElement("button");
+        botonAgregar.type = "button";
+        botonAgregar.className = "agregar";
+        botonAgregar.textContent = "Agregar al carrito";
+        botonAgregar.addEventListener("click", () => agregar(id));
+
+        tarjeta.append(nombre, descripcion, precio, cantidad, botonAgregar);
+        lista.appendChild(tarjeta);
+    }
+
+    estado.hidden = Object.keys(productos).length > 0;
+    if (Object.keys(productos).length === 0) {
+        estado.textContent = "No hay productos en Firebase todavía.";
+    }
 }
 
 function cambiarCantidad(id, cambio) {
@@ -173,4 +286,19 @@ function cargarCarrito() {
     actualizarCarrito();
 }
 
-cargarCarrito();
+async function iniciarTienda() {
+    const estado = document.getElementById("estado-productos");
+    document.getElementById("lista-productos").replaceChildren();
+
+    try {
+        await cargarProductos();
+    } catch (error) {
+        console.error("No se pudieron cargar los productos desde Firebase.", error);
+        estado.textContent =
+            "No se pudieron cargar los productos. " + error.message;
+    }
+
+    cargarCarrito();
+}
+
+iniciarTienda();
