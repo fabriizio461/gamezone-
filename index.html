@@ -7,6 +7,7 @@
     <title>GameZone | Tienda Gamer</title>
     <link rel="stylesheet" href="estilo.css">
     <script src="java.js" defer></script>
+    <script type="module" src="auth.js"></script>
 </head>
 <body>
 
@@ -22,6 +23,7 @@
     <a href="#auriculares">Auriculares</a>
     <a href="#monitores">Monitores</a>
     <a href="#carrito">🛒 Carrito (<span id="contador">0</span>)</a>
+    <a href="#cuenta">Mi cuenta</a>
 </nav>
 
 <section class="hero">
@@ -171,6 +173,37 @@
 
     </div>
 
+    <section class="seccion-cuenta" id="cuenta">
+        <h2>👤 Mi cuenta</h2>
+        <p class="subtitulo">Creá tu cuenta o iniciá sesión para finalizar tu compra.</p>
+
+        <div id="formularios-cuenta" class="formularios-cuenta">
+            <form id="form-registro" class="form-cuenta">
+                <h3>Crear cuenta</h3>
+                <label for="registro-email">Correo electrónico</label>
+                <input id="registro-email" type="email" placeholder="tu@email.com" required autocomplete="email">
+                <label for="registro-password">Contraseña</label>
+                <input id="registro-password" type="password" placeholder="Mínimo 6 caracteres" required minlength="6" autocomplete="new-password">
+                <button class="agregar" type="submit">Crear cuenta</button>
+            </form>
+
+            <form id="form-login" class="form-cuenta">
+                <h3>Iniciar sesión</h3>
+                <label for="login-email">Correo electrónico</label>
+                <input id="login-email" type="email" placeholder="tu@email.com" required autocomplete="email">
+                <label for="login-password">Contraseña</label>
+                <input id="login-password" type="password" placeholder="Tu contraseña" required autocomplete="current-password">
+                <button class="agregar" type="submit">Iniciar sesión</button>
+            </form>
+        </div>
+
+        <div id="usuario-conectado" class="usuario-conectado" hidden>
+            <p>Sesión iniciada como <strong id="email-usuario"></strong></p>
+            <button id="boton-cerrar-sesion" class="vaciar" type="button">Cerrar sesión</button>
+        </div>
+        <p id="mensaje-cuenta" class="mensaje-cuenta" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="seccion-carrito" id="carrito">
         <h2>🛒 Tu carrito</h2>
         <div id="lista-carrito">
@@ -178,6 +211,8 @@
         </div>
         <h3 class="total">Total: <span id="total">$0</span></h3>
         <button class="vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
+        <button class="boton-finalizar" id="boton-finalizar-compra" type="button">Finalizar compra</button>
+        <p id="mensaje-compra" class="mensaje-compra" role="status" aria-live="polite"></p>
     </section>
 </main>
 

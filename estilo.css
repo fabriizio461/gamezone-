@@ -330,3 +330,68 @@ footer p {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Cuenta e inicio de sesión */
+.seccion-cuenta {
+    margin-top: 55px;
+    padding: 25px;
+    border-radius: 15px;
+    background: #121729;
+    border: 1px solid #292f49;
+}
+
+.seccion-cuenta h2 { margin-bottom: 12px; }
+
+.formularios-cuenta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.form-cuenta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background: #1b2238;
+    border-radius: 10px;
+}
+
+.form-cuenta h3 { margin-bottom: 5px; }
+.form-cuenta label { color: var(--gris); font-size: 14px; }
+
+.form-cuenta input {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: #101321;
+    border: 1px solid #414a69;
+    border-radius: 7px;
+    outline: none;
+}
+
+.form-cuenta input:focus { border-color: var(--azul); }
+.usuario-conectado { padding: 16px; background: #1b2238; border-radius: 10px; }
+.usuario-conectado p { margin-bottom: 12px; overflow-wrap: anywhere; }
+.mensaje-cuenta, .mensaje-compra { margin-top: 14px; color: var(--gris); line-height: 1.5; }
+
+.boton-finalizar {
+    margin: 15px 0 0 10px;
+    padding: 12px 18px;
+    color: white;
+    background: linear-gradient(90deg, #087fc1, #6845d9);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.boton-finalizar:hover { filter: brightness(1.15); }
+.mensaje-compra.exito { color: #6ee7a0; font-weight: bold; }
+.mensaje-compra.error, .mensaje-cuenta.error { color: #ff8b9b; }
+
+@media (max-width: 600px) {
+    .seccion-cuenta { padding: 18px; }
+    .boton-finalizar { margin-left: 0; margin-top: 12px; }
+}
